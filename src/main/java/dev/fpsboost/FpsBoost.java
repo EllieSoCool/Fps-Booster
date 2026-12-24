@@ -26,7 +26,7 @@ public class FpsBoost implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         KeyMapping toggle = KeyMappingHelper.registerKeyMapping(
-                new KeyMapping("key.fpsboost.toggle", InputConstants.H, KeyMapping.Category.MISC));
+                new KeyMapping("key.fpsboost.toggle", InputConstants.KEY_H, KeyMapping.Category.MISC));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (toggle.consumeClick()) {
