@@ -28,7 +28,10 @@ public class FpsBoost implements ClientModInitializer {
         KeyMapping toggle = KeyMappingHelper.registerKeyMapping(
                 new KeyMapping("key.fpsboost.toggle", InputConstants.KEY_H, KeyMapping.Category.MISC));
 
+        Culling.active = Files.exists(backup); // stay on after a restart
+
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            Culling.newTick();
             while (toggle.consumeClick()) {
                 toggle(client);
             }
@@ -51,6 +54,7 @@ public class FpsBoost implements ClientModInitializer {
         } catch (IOException | IllegalArgumentException e) {
             message = "FPS Boost failed: " + e.getMessage();
         }
+        Culling.active = Files.exists(backup);
         if (client.player != null) {
             client.player.sendSystemMessage(Component.literal(message));
         }
